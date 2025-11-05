@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>My Chemical Romance — Presentación</title>
+  <style>
+    /* Reset mínimo */
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%;font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; background:#0b0b0c;color:#eee}
+    .deck{width:100%;height:100vh;overflow:hidden;position:relative}
+    .slide{position:absolute;inset:0;padding:48px 64px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;transition:transform .6s cubic-bezier(.22,.9,.3,1),opacity .4s;opacity:0;transform:translateX(50px);}
+    .slide.active{opacity:1;transform:translateX(0)}
+    h1,h2{line-height:1.05}
+    h1{font-size:clamp(28px,6vw,48px);margin-bottom:12px}
+    h2{font-size:clamp(20px,3.2vw,28px);margin-bottom:8px}
+    p{max-width:900px;margin-bottom:12px;font-size:clamp(14px,1.6vw,18px)}
+
+    /* Layout de columnas */
+    .row{display:flex;gap:28px;width:100%;align-items:flex-start}
+    .col{flex:1;min-width:220px}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:18px;border-radius:12px;box-shadow:0 8px 30px rgba(0,0,0,0.6)}
+
+    /* Controles */
+    .controls{position:absolute;right:20px;bottom:20px;display:flex;gap:10px}
+    button.ctrl{background:#131315;color:#fff;border:1px solid rgba(255,255,255,0.06);padding:10px 14px;border-radius:10px;cursor:pointer}
+    .nav-dots{position:absolute;left:20px;bottom:20px;display:flex;gap:8px}
+    .dot{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,0.12)}
+    .dot.active{background:#e74c3c}
+
+    /* Lista de canciones */
+    ul.songs{list-style:none;padding-left:14px}
+    ul.songs li{margin-bottom:8px}
+
+    /* Imagen ejemplo */
+    .cover{width:220px;height:220px;flex-shrink:0;border-radius:8px;background:#111;display:flex;align-items:center;justify-content:center;color:#777;font-size:14px}
+
+    /* Responsive */
+    @media (max-width:800px){
+      .row{flex-direction:column}
+      .cover{width:100%;height:200px}
+      .slide{padding:28px}
+    }
+
+    footer{position:absolute;left:0;top:0;padding:12px 18px;color:#9aa}
+  </style>
+</head>
+<body>
+  <div class="deck" id="deck">
+
+    <footer>Presentación: My Chemical Romance — Discos destacados, historia y canciones</footer>
+
+    <!-- Slide 0: Portada -->
+    <section class="slide active" data-index="0">
+      <h1>My Chemical Romance</h1>
+      <h2>Una mirada rápida a la banda y sus álbumes más destacados</h2>
+      <p>My Chemical Romance (MCR) es una banda de rock alternativo/emo de Estados Unidos conocida por su teatralidad, letras emotivas y álbumes conceptuales. En esta presentación verás su historia, discos clave y canciones representativas.</p>
+      <div style="margin-top:16px;display:flex;gap:12px;align-items:center">
+        <div class="cover">Portada (añade imagen)</div>
+        <div>
+          <p><strong>Formación:</strong> 2001</p>
+          <p><strong>Origen:</strong> Newark, Nueva Jersey, EE. UU.</p>
+          <p><strong>Género:</strong> Alternative rock / Emo / Post-hardcore</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 1: Historia -->
+    <section class="slide" data-index="1">
+      <h2>Historia breve</h2>
+      <div class="row">
+        <div class="col card">
+          <p>Fundada en 2001 por Gerard Way y Mikey Way, MCR ganó reconocimiento con su primer álbum y se consolidó con "Three Cheers for Sweet Revenge" (2004). Su popularidad explotó con "The Black Parade" (2006), un álbum conceptual que los llevó a audiencias masivas. Tras separarse en 2013, la banda regresó para giras y presentaciones especiales.</p>
+          <p>Aspectos clave: identidad visual intensa, letras narrativas y una mezcla de estilos que van desde el punk hasta el rock sinfónico.</p>
+        </div>
+        <div class="col card">
+          <h3>Línea temporal simplificada</h3>
+          <ul>
+            <li><strong>2001</strong> - Fundación</li>
+            <li><strong>2002</strong> - Álbum debut: I Brought You My Bullets, You Brought Me Your Love</li>
+            <li><strong>2004</strong> - Three Cheers for Sweet Revenge (éxito internacional)</li>
+            <li><strong>2006</strong> - The Black Parade (álbum conceptual, mayor éxito)</li>
+            <li><strong>2010</strong> - Danger Days: The True Lives of the Fabulous Killjoys</li>
+            <li><strong>2013</strong> - Anuncio de separación</li>
+            <li><strong>2019–presente</strong> - Reuniones y giras (varían por año)</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 2: Three Cheers -->
+    <section class="slide" data-index="2">
+      <h2>"Three Cheers for Sweet Revenge" (2004)</h2>
+      <div class="row" style="align-items:flex-start">
+        <div class="col card">
+          <p>Álbum que llevó a MCR a la fama global. Mezcla emocional de punk-rock con letras sobre pérdida, venganza y redención. Produjo varios sencillos que se convirtieron en himnos para la escena emo del 2000.</p>
+          <h3>Canciones destacadas</h3>
+          <ul class="songs">
+            <li>"I'm Not Okay (I Promise)"</li>
+            <li>"Helena"</li>
+            <li>"The Ghost of You"</li>
+          </ul>
+        </div>
+        <div class="col" style="max-width:260px">
+          <div class="card">
+            <div class="cover">Carátula: Three Cheers</div>
+            <p style="margin-top:10px"><strong>Año:</strong> 2004<br><strong>Tipo:</strong> Estudio</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 3: The Black Parade -->
+    <section class="slide" data-index="3">
+      <h2>"The Black Parade" (2006)</h2>
+      <div class="row">
+        <div class="col card">
+          <p>Álbum conceptual que sigue la historia de "The Patient", un personaje que recuerda su vida mientras muere. Musicalmente expansivo, con influencias del rock clásico, teatralidad y arreglos orquestales. Este disco consolidó a la banda en la corriente principal.</p>
+          <h3>Canciones destacadas</h3>
+          <ul class="songs">
+            <li>"Welcome to the Black Parade"</li>
+            <li>"I Don't Love You"</li>
+            <li>"Famous Last Words"</li>
+          </ul>
+        </div>
+        <div class="col card">
+          <div class="cover">Carátula: The Black Parade</div>
+          <p style="margin-top:10px"><strong>Año:</strong> 2006<br><strong>Impacto:</strong> Álbum icónico, llegó alto en listas y definió su estética.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 4: Danger Days -->
+    <section class="slide" data-index="4">
+      <h2>"Danger Days: The True Lives of the Fabulous Killjoys" (2010)</h2>
+      <div class="row">
+        <div class="col card">
+          <p>Un giro hacia sonidos más brillantes y electrónicos con un concepto ambientado en un mundo post-apocalíptico colorido. Fue una apuesta por la experimentación y la narrativa futurista.</p>
+          <h3>Canciones destacadas</h3>
+          <ul class="songs">
+            <li>"Na Na Na (Na Na Na Na Na Na Na Na Na)"</li>
+            <li>"Sing"</li>
+            <li>"Planetary (GO!)"</li>
+          </ul>
+        </div>
+        <div class="col card">
+          <div class="cover">Carátula: Danger Days</div>
+          <p style="margin-top:10px"><strong>Año:</strong> 2010<br><strong>Notas:</strong> Más color, electrónica y punk-pop.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 5: Otros discos y discografía rápida -->
+    <section class="slide" data-index="5">
+      <h2>Otros discos y discografía rápida</h2>
+      <div class="row">
+        <div class="col card">
+          <ul>
+            <li><strong>I Brought You My Bullets, You Brought Me Your Love</strong> (2002) — Álbum debut, sonido crudo.</li>
+            <li><strong>Conventional Weapons</strong> (2012) — Compilación de sencillos pre-"Black Parade".</li>
+            <li><strong>Álbumes en vivo y compilaciones:</strong> Varias reediciones y álbumes en vivo que muestran la energía escénica de la banda.</li>
+          </ul>
+        </div>
+        <div class="col card">
+          <h3>Sugerencias para explorar</h3>
+          <ol>
+            <li>Escuchar "The Black Parade" de principio a fin para entender su narrativa.</li>
+            <li>Ver los videoclips de "Welcome to the Black Parade" y "Helena" por su puesta en escena.</li>
+            <li>Comparar el tono de "Three Cheers" vs "Danger Days" para apreciar la evolución.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 6: Canciones indispensables y cierre -->
+    <section class="slide" data-index="6">
+      <h2>Canciones indispensables</h2>
+      <div class="card" style="padding:18px">
+        <p>Aquí tienes una lista breve de canciones que ilustran la variedad de MCR:</p>
+        <ul class="songs">
+          <li>"I'm Not Okay (I Promise)" — himno de la era emo.</li>
+          <li>"Helena" — emotiva y teatral.</li>
+          <li>"Welcome to the Black Parade" — himno épico y conceptual.</li>
+          <li>"Famous Last Words" — energía y coro potente.</li>
+          <li>"Na Na Na" — experimento punk-pop/energético.</li>
+        </ul>
+      </div>
+      <p style="margin-top:16px">Gracias — puedes editar este archivo para añadir imágenes, enlaces a videos o más slides. Usa las flechas <strong>← →</strong> o haz clic en los controles para navegar.</p>
+    </section>
+
+    <!-- Controles y dots -->
+    <div class="nav-dots" id="dots"></div>
+    <div class="controls">
+      <button class="ctrl" id="prev">← Anterior</button>
+      <button class="ctrl" id="next">Siguiente →</button>
+    </div>
+
+  </div>
+
+  <script>
+    // JavaScript mínimo para controlar la presentación
+    (function(){
+      const slides = Array.from(document.querySelectorAll('.slide'));
+      const dotsWrap = document.getElementById('dots');
+      let idx = 0;
+
+      function renderDots(){
+        dotsWrap.innerHTML='';
+        slides.forEach((s,i)=>{
+          const d = document.createElement('div');
+          d.className='dot'+(i===idx? ' active':'');
+          d.addEventListener('click',()=>{goTo(i)});
+          dotsWrap.appendChild(d);
+        });
+      }
+
+      function show(){
+        slides.forEach((s,i)=> s.classList.toggle('active', i===idx));
+        renderDots();
+        // actualizar hash opcional
+        history.replaceState(null,'', '#slide'+idx);
+      }
+
+      function goTo(i){ idx = (i+slides.length)%slides.length; show(); }
+      document.getElementById('next').addEventListener('click',()=> goTo(idx+1));
+      document.getElementById('prev').addEventListener('click',()=> goTo(idx-1));
+
+      document.addEventListener('keydown', (ev)=>{
+        if(ev.key === 'ArrowRight') goTo(idx+1);
+        if(ev.key === 'ArrowLeft') goTo(idx-1);
+        if(ev.key === 'Home') goTo(0);
+        if(ev.key === 'End') goTo(slides.length-1);
+      });
+
+      // Inicializar desde hash si existe
+      const hash = location.hash.match(/#slide(\d+)/);
+      if(hash) idx = Math.min(slides.length-1, Math.max(0, parseInt(hash[1],10)||0));
+      show();
+
+    })();
+  </script>
+</body>
+</html>
